@@ -1,0 +1,170 @@
+{% import '_includes/forms' as forms %}
+
+<p>Pet Boarding Desk builds boarding <strong>enquiries</strong> only — it takes no
+payment and reserves no space. Your business confirms availability and vaccinations
+itself. No visitor data is stored.</p>
+
+{{ forms.textField({
+    label: 'Business name',
+    instructions: 'Shown on the widget and in the enquiry.',
+    name: 'businessName',
+    value: settings.businessName,
+    errors: settings.getErrors('businessName'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency symbol',
+    name: 'currencySymbol',
+    value: settings.currencySymbol,
+    size: 5,
+    errors: settings.getErrors('currencySymbol'),
+}) }}
+
+{{ forms.textField({
+    label: 'Currency code',
+    instructions: 'ISO 4217 code, e.g. USD, GBP, EUR.',
+    name: 'currencyCode',
+    value: settings.currencyCode,
+    size: 5,
+    errors: settings.getErrors('currencyCode'),
+}) }}
+
+{{ forms.textField({
+    label: 'WhatsApp number',
+    instructions: 'Optional. International format, e.g. +44 7700 900123. Leave blank to hide the WhatsApp button.',
+    name: 'whatsappNumber',
+    value: settings.whatsappNumber,
+    errors: settings.getErrors('whatsappNumber'),
+}) }}
+
+{{ forms.textField({
+    label: 'Contact email',
+    instructions: 'Optional. Enquiries are addressed here. Leave blank to hide the email button.',
+    name: 'contactEmail',
+    value: settings.contactEmail,
+    errors: settings.getErrors('contactEmail'),
+}) }}
+
+{{ forms.textField({
+    label: 'Lead time (days)',
+    instructions: 'Minimum notice before check-in. 0 = same-day check-in allowed.',
+    name: 'leadTimeDays',
+    value: settings.leadTimeDays,
+    size: 5,
+    errors: settings.getErrors('leadTimeDays'),
+}) }}
+
+{{ forms.textField({
+    label: 'Minimum stay (nights)',
+    name: 'minNights',
+    value: settings.minNights,
+    size: 5,
+    errors: settings.getErrors('minNights'),
+}) }}
+
+{{ forms.textField({
+    label: 'Maximum stay (nights)',
+    name: 'maxNights',
+    value: settings.maxNights,
+    size: 5,
+    errors: settings.getErrors('maxNights'),
+}) }}
+
+{{ forms.textField({
+    label: 'Deposit percent',
+    instructions: 'Share of the total shown as the deposit payable to confirm. The plugin itself takes no payment.',
+    name: 'depositPercent',
+    value: settings.depositPercent,
+    size: 8,
+    errors: settings.getErrors('depositPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Second-pet sharing discount percent',
+    instructions: 'Discount for each additional pet sharing the same accommodation. The first pet pays the full nightly rate.',
+    name: 'secondPetDiscountPercent',
+    value: settings.secondPetDiscountPercent,
+    size: 8,
+    errors: settings.getErrors('secondPetDiscountPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Long-stay threshold (nights)',
+    instructions: 'Stays at least this many nights get the long-stay discount on accommodation.',
+    name: 'longStayNights',
+    value: settings.longStayNights,
+    size: 5,
+    errors: settings.getErrors('longStayNights'),
+}) }}
+
+{{ forms.textField({
+    label: 'Long-stay discount percent',
+    instructions: 'Discount on the accommodation subtotal only (extras are not discounted). 0 = no long-stay discount.',
+    name: 'longStayDiscountPercent',
+    value: settings.longStayDiscountPercent,
+    size: 8,
+    errors: settings.getErrors('longStayDiscountPercent'),
+}) }}
+
+{{ forms.textField({
+    label: 'Peak surcharge percent',
+    instructions: 'Added to the nightly rate for nights inside a peak range below. 0 = peak ranges shown but not surcharged.',
+    name: 'peakSurchargePercent',
+    value: settings.peakSurchargePercent,
+    size: 8,
+    errors: settings.getErrors('peakSurchargePercent'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Peak ranges (JSON)',
+    instructions: 'Peak-season date ranges, inclusive. A night inside overlapping ranges is surcharged once. Example: [{"from":"2027-12-24","to":"2027-12-26","label":"Christmas"}]. Use [] for none.',
+    name: 'peakRangesJson',
+    value: settings.peakRangesJson,
+    rows: 3,
+    errors: settings.getErrors('peakRangesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Blackout dates (JSON)',
+    instructions: 'Closed dates no stay night may fall on, as a JSON list of YYYY-MM-DD dates. Checking out on a closed day is allowed. Example: ["2026-12-25","2026-12-26"]. Use [] for none.',
+    name: 'blackoutDatesJson',
+    value: settings.blackoutDatesJson,
+    rows: 3,
+    errors: settings.getErrors('blackoutDatesJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Accommodations (JSON)',
+    instructions: 'List of accommodations. maxPets caps pets sharing one unit per enquiry; nightlyRate is the first pet\'s rate. Example: [{"id":"dog-suite","name":"Dog Suite","species":"Dogs","description":"Heated indoor suite with outdoor run","maxPets":3,"nightlyRate":45}].',
+    name: 'accommodationsJson',
+    value: settings.accommodationsJson,
+    rows: 10,
+    errors: settings.getErrors('accommodationsJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Extras (JSON)',
+    instructions: 'Optional extras. per is one of night, stay, pet or pet-night. Example: [{"id":"bath-before-home","name":"Bath Before Home Time","description":"Bath and brush on the last day","price":25,"per":"pet"}]. Use [] for none.',
+    name: 'extrasJson',
+    value: settings.extrasJson,
+    rows: 8,
+    errors: settings.getErrors('extrasJson'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Vaccination text',
+    instructions: 'Shown with the vaccination confirmation checkbox. The visitor must confirm before sending; you still check the records yourself.',
+    name: 'vaccinationText',
+    value: settings.vaccinationText,
+    rows: 3,
+    errors: settings.getErrors('vaccinationText'),
+}) }}
+
+{{ forms.textareaField({
+    label: 'Terms text',
+    instructions: 'Shown under the widget. Keep it accurate — the plugin displays this text and does not take payment or reserve space.',
+    name: 'termsText',
+    value: settings.termsText,
+    rows: 4,
+    errors: settings.getErrors('termsText'),
+}) }}

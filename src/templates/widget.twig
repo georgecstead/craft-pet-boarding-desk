@@ -1,0 +1,109 @@
+<section class="pbd-widget" data-pbd-root
+         data-pbd-config="{{ config|json_encode|e('html_attr') }}">
+    <h2>{{ heading }}</h2>
+    <p>{{ intro }}</p>
+    <p class="pbd-honest">This form sends a boarding enquiry only — no payment is taken
+        here and no space is reserved yet. {{ config.businessName }} confirms
+        availability and vaccinations.</p>
+
+    <form class="pbd-form" data-pbd-form novalidate>
+        <label for="{{ idPrefix }}-accommodation">Accommodation</label>
+        <select id="{{ idPrefix }}-accommodation" name="accommodationId">
+            {% for acc in config.accommodations %}
+                <option value="{{ acc.id }}">
+                    {{- acc.name }} ({{ acc.species }}) —
+                    {{ config.currencySymbol }}{{ acc.nightlyRate|number_format(2) }}/night,
+                    up to {{ acc.maxPets }} pet{{ acc.maxPets == 1 ? '' : 's' }} sharing
+                </option>
+            {% endfor %}
+        </select>
+        {% for acc in config.accommodations %}
+            {% if acc.description|default('') %}
+                <p class="pbd-acc-meta"><strong>{{ acc.name }}:</strong> {{ acc.description }}</p>
+            {% endif %}
+        {% endfor %}
+        {% if config.secondPetDiscountPercent > 0 %}
+            <p class="pbd-acc-meta">Additional pets sharing get
+                {{ config.secondPetDiscountPercent }}% off the nightly rate.</p>
+        {% endif %}
+
+        <label for="{{ idPrefix }}-pets">Number of pets sharing</label>
+        <input id="{{ idPrefix }}-pets" name="pets" type="number"
+               min="1" max="100" step="1" value="1" inputmode="numeric">
+
+        <label for="{{ idPrefix }}-checkin">Check-in date</label>
+        <input id="{{ idPrefix }}-checkin" name="checkIn" type="date"
+               value="{{ now|date_modify('+' ~ config.leadTimeDays ~ ' days')|date('Y-m-d') }}">
+
+        <label for="{{ idPrefix }}-checkout">Check-out date
+            ({{ config.minNights }}–{{ config.maxNights }} nights)</label>
+        <input id="{{ idPrefix }}-checkout" name="checkOut" type="date"
+               value="{{ now|date_modify('+' ~ (config.leadTimeDays + 3) ~ ' days')|date('Y-m-d') }}">
+
+        {% if config.extras %}
+            <fieldset class="pbd-extras">
+                <legend>Extras (optional)</legend>
+                {% for extra in config.extras %}
+                    <div class="pbd-extra">
+                        <label class="pbd-extra-label" for="{{ idPrefix }}-extra-{{ extra.id }}">
+                            <input id="{{ idPrefix }}-extra-{{ extra.id }}" type="checkbox"
+                                   data-pbd-extra="{{ extra.id }}">
+                            {{ extra.name }} —
+                            {{ config.currencySymbol }}{{ extra.price|number_format(2) }}
+                            {% if extra.per == 'night' %}per night
+                            {% elseif extra.per == 'pet' %}per pet
+                            {% elseif extra.per == 'pet-night' %}per pet per night
+                            {% else %}per stay{% endif %}
+                            {% if extra.description|default('') %}
+                                <span class="pbd-extra-meta">{{ extra.description }}</span>
+                            {% endif %}
+                        </label>
+                        <label class="pbd-qty-label" for="{{ idPrefix }}-extra-qty-{{ extra.id }}">
+                            <span>Qty</span>
+                            <input id="{{ idPrefix }}-extra-qty-{{ extra.id }}" type="number"
+                                   min="1" max="100" step="1" value="1" inputmode="numeric"
+                                   data-pbd-extra-qty="{{ extra.id }}"
+                                   aria-label="Quantity of {{ extra.name }}">
+                        </label>
+                    </div>
+                {% endfor %}
+            </fieldset>
+        {% endif %}
+
+        <label for="{{ idPrefix }}-name">Your name (optional)</label>
+        <input id="{{ idPrefix }}-name" name="visitorName" type="text"
+               maxlength="80" autocomplete="name">
+
+        <label for="{{ idPrefix }}-pet-names">Pet name(s) (optional)</label>
+        <input id="{{ idPrefix }}-pet-names" name="petNames" type="text" maxlength="200">
+
+        <label for="{{ idPrefix }}-notes">Notes (optional)</label>
+        <textarea id="{{ idPrefix }}-notes" name="notes" rows="3" maxlength="500"
+                  placeholder="Feeding, medication, temperament — anything we should know"></textarea>
+
+        <label class="pbd-vaccination" for="{{ idPrefix }}-vaccinations">
+            <input id="{{ idPrefix }}-vaccinations" name="vaccinationsConfirmed" type="checkbox">
+            I confirm my pet's vaccinations are up to date.
+            {% if config.vaccinationText %}
+                <span class="pbd-extra-meta">{{ config.vaccinationText }}</span>
+            {% endif %}
+        </label>
+
+        <p class="pbd-errors" data-pbd-errors aria-live="polite"></p>
+        <p class="pbd-summary" data-pbd-summary aria-live="polite"></p>
+
+        <div class="pbd-actions">
+            {% if config.whatsappNumber %}
+                <a class="pbd-button" data-pbd-whatsapp target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+            {% endif %}
+            {% if config.contactEmail %}
+                <a class="pbd-button" data-pbd-email>Send enquiry by email</a>
+            {% endif %}
+            <button type="button" class="pbd-button" data-pbd-print>Print enquiry</button>
+        </div>
+    </form>
+
+    {% if config.termsText %}
+        <p class="pbd-terms">{{ config.termsText }}</p>
+    {% endif %}
+</section>
